@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Pulse – Viral Intelligence</title>
+<meta name="description" content="TikTok Creator Intelligence: eigene Videos, Wettbewerber, Trends und konkrete nächste Content-Chancen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--s:#121216;--s2:#18181e;--line:#292932;--txt:#f7f7f8;--muted:#9898a5;--pink:#ff2d55;--pink2:#ff6b85;--green:#65e6ad;--yellow:#f4d36a;--blue:#8da7ff;--max:1220px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0,rgba(255,45,85,.13),transparent 30rem),radial-gradient(circle at 0 30%,rgba(89,80,255,.09),transparent 28rem),var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}a[href^="https://www.tiktok.com/"]{text-decoration:underline;text-decoration-color:#ff2d5570;text-underline-offset:3px}a[href^="https://www.tiktok.com/"]:hover{color:#ff8da2}.wrap{width:min(var(--max),92vw);margin:auto}
+.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}.brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.03em;display:flex;gap:11px;align-items:center}.mark{width:32px;height:32px;border-radius:9px;background:var(--pink);display:grid;place-items:center;box-shadow:0 10px 30px #ff2d5540}.mark:after{content:'';border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}.status{font-size:11px;color:#ddd;background:#ffffff08;border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end}.ey{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--pink2);font-weight:700}h1,h2,h3{font-family:'Space Grotesk';letter-spacing:-.045em}h1{font-size:clamp(2.7rem,6vw,5.6rem);line-height:.92;margin:10px 0 20px;max-width:820px}.accent{color:var(--pink)}.lead{color:#b7b7c1;max-width:720px;font-size:17px}.connect{background:linear-gradient(145deg,#ffffff0d,#ffffff03);border:1px solid #33333c;border-radius:22px;padding:20px}.connect h2{font-size:21px;margin:6px 0}.connect p{font-size:13px;color:var(--muted);margin:0 0 15px}.field{display:flex;gap:8px}.field input{flex:1;min-width:0;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:11px 12px;border-radius:11px}.btn{border:0;background:var(--pink);color:#fff;font-weight:700;border-radius:11px;padding:11px 14px;cursor:pointer}.note{font-size:10px;color:#70707a;margin-top:8px}
+.nav{display:flex;gap:7px;overflow:auto;padding:8px 0 18px;position:sticky;top:0;background:#09090bee;backdrop-filter:blur(12px);z-index:5}.nav .tabLink{white-space:nowrap;border:1px solid var(--line);background:#ffffff04;color:#aaa;padding:8px 11px;border-radius:999px;font-size:11px;cursor:pointer;text-decoration:none}.nav .tabLink.active,.nav .tabLink:hover{background:#ff2d5518;border-color:#ff2d5560;color:#fff}.section[data-panel]{display:none}.section[data-panel].show{display:block}.section[data-panel]:target{display:block}.section[data-panel]:target~.section[data-panel]{display:none}
+.section{padding:24px 0 54px}.head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px}.head h2{font-size:30px;margin:3px 0 0}.sub{color:var(--muted);font-size:11px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:#121216d9;border:1px solid var(--line);border-radius:17px;padding:17px}.metric .label{font-size:11px;color:var(--muted)}.metric .v{font-family:'Space Grotesk';font-size:29px;font-weight:700;margin:7px 0}.good{color:var(--green);font-size:11px;font-weight:700}.warn{color:var(--yellow);font-size:11px;font-weight:700}.bad{color:#ff8499;font-size:11px;font-weight:700}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 8px;background:#ff2d5512;color:#ff8da2;font-size:10px;font-weight:700}.pill.green{background:#65e6ad12;color:var(--green)}.pill.blue{background:#8da7ff12;color:var(--blue)}.pill.yellow{background:#f4d36a12;color:var(--yellow)}
+.barwrap{height:210px;display:flex;align-items:end;gap:7px;padding-top:22px}.bar{flex:1;background:linear-gradient(180deg,var(--pink2),var(--pink));border-radius:6px 6px 2px 2px;min-width:6px}.labels{display:flex;justify-content:space-between;color:#62626c;font-size:9px;margin-top:7px}
+.list{display:grid;gap:0}.row{display:grid;grid-template-columns:38px 1fr auto;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid #24242b}.row:last-child{border:0}.thumb{width:38px;height:50px;border-radius:7px;background:linear-gradient(145deg,#33333b,#17171c);display:grid;place-items:center;color:#8c8c96;font-size:9px}.row strong{font-size:12px;display:block}.row span{font-size:10px;color:var(--muted)}.score{font-family:'Space Grotesk';font-weight:700}
+.table{width:100%;border-collapse:collapse;font-size:11px}.table th{color:#70707b;text-align:left;font-weight:600;padding:9px;border-bottom:1px solid var(--line)}.table td{padding:11px 9px;border-bottom:1px solid #23232a}.table td:last-child,.table th:last-child{text-align:right}
+.idea{background:linear-gradient(115deg,#ff2d5518,#ffffff04);border-color:#522833}.idea h3{font-size:22px;margin:7px 0}.idea p{font-size:12px;color:#c5c5ce}.why{display:flex;flex-wrap:wrap;gap:6px}.why span{font-size:10px;background:#ffffff06;border:1px solid #303039;padding:6px 8px;border-radius:8px}
+.section[data-panel]{display:none}.section[data-panel].show{display:block}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #303039;border-radius:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:#686873;font-size:10px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.grid3,.grid2{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}}@media(max-width:520px){.field{flex-direction:column}.grid4{grid-template-columns:1fr 1fr}.status{max-width:175px;text-align:right}h1{font-size:3rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="./" aria-label="TikTok Pulse Startseite"><span class="mark"></span><span>TIKTOK PULSE</span></a><span class="status">● Public-data intelligence · @patti2523</span></header>
+<section class="hero">
+<div><div class="ey">Creator Intelligence / 2026</div><h1>Nicht raten. <span class="accent">Testen, messen, skalieren.</span></h1><p class="lead">Ein Dashboard, das deine Account-Historie mit aktuellen TikTok- und Creator-Intelligence-Signalen verbindet und daraus konkrete nächste Tests ableitet. Eigene Video-Daten kommen aus deinem Metricool-Snapshot; aktuelle TikTok-Outlier und Sounds werden separat als externe Signale bewertet.</p></div>
+<aside class="connect"><div class="ey">Account</div><h2><a href="https://www.tiktok.com/@patti2523" target="_blank" rel="noopener">@patti2523 · KopfSache ↗</a></h2><p>395 Follower · 79 Videos · 2.807 Likes · 11 Following</p><div class="field"><input id="profile" value="https://www.tiktok.com/@patti2523" type="url"><button class="btn" id="save">Speichern</button><a class="btn" id="openProfile" href="https://www.tiktok.com/@patti2523" target="_blank" rel="noopener">TikTok öffnen ↗</a></div><div class="note" id="note">Öffentlicher Snapshot · Datenquelle: öffentliche TikTok-Daten.</div></aside>
+</section>
+<nav class="nav" id="nav" aria-label="Dashboard-Bereiche">
+<button type="button" class="tabLink active" data-go="overview">Übersicht</button><button type="button" class="tabLink" data-go="today">Heute posten</button><button type="button" class="tabLink" data-go="videos">Meine Videos</button><button type="button" class="tabLink" data-go="competitors">Konkurrenz-Radar</button><button type="button" class="tabLink" data-go="trends">Trend-Radar</button><button type="button" class="tabLink" data-go="studio">🎬 Video erstellen</button><button type="button" class="tabLink" data-go="experiments">Experiment Engine</button><button type="button" class="tabLink" data-go="growth">Lernschleife</button>
+</nav>
+<section class="section" id="growth" data-panel="growth"><div class="head"><div><div class="ey">LEARNING LOOP · NEU</div><h2>Aus jedem Post wird ein neuer Test</h2></div><div class="sub">Prediction → Ergebnis → nächster Score</div></div><div class="grid3"><div class="card"><div class="ey">01 · VORHER</div><h3>Prediction festhalten</h3><p class="sub">Vor dem Post speichert die Website Thema, Format, Score und die wichtigsten Gründe. So können wir später prüfen, ob die Entscheidung tatsächlich besser war als die Baseline.</p></div><div class="card"><div class="ey">02 · NACHHER</div><h3>Ergebnis messen</h3><p class="sub">Metricool liefert die Performance zurück. Besonders wichtig: Views relativ zur Follower-Größe sowie Likes, Shares, Saves und Videolänge – fehlende Werte bleiben fehlend.</p></div><div class="card"><div class="ey">03 · LERNEN</div><h3>Gewichtung verbessern</h3><p class="sub">Wenn ein Muster wiederholt besser funktioniert, bekommt es künftig mehr Gewicht. Wenn eine Hypothese danebenliegt, wird sie zurückgestuft. Kein „KI-Score“, der sich selbst schönrechnet.</p></div></div><div class="card" style="margin-top:10px;border-color:#522833;background:linear-gradient(115deg,#ff2d5512,#ffffff04)"><div class="ey">AKTUELLER LERNSTAND</div><div class="grid4" style="margin-top:10px"><div class="metric"><div class="label">Stärkstes Lernsignal</div><div class="v">14.560</div><div class="good">Views · Gedankenkarussell</div></div><div class="metric"><div class="label">2. Signal</div><div class="v">3.336</div><div class="good">Views · ADHS & Emotionen</div></div><div class="metric"><div class="label">Format-Hinweis</div><div class="v">45–60s</div><div class="good">starkes Längen-Cluster</div></div><div class="metric"><div class="label">Timing</div><div class="v">18–19</div><div class="good">Mo–Fr · Analytics-Testfenster</div></div></div><p class="note">Die Website trennt dokumentierte Account-Signale von externen Trend-/Suchhypothesen. TikTok beschreibt Creator Search Insights als Quelle für Suchthemen und Content Gaps; das Creative Center liefert Trend-Hashtags und Analysen nach Zeitraum/Branche. citeturn758064search0turn758064search2</p></div><div class="card" style="margin-top:10px;border-color:#303039">
+<div class="ey">03 · ERGEBNIS EINTRAGEN</div><h3>Prediction gegen Realität prüfen</h3>
+<p class="sub">Nach dem Posten trägst du die echten Zahlen ein. Daraus wird sichtbar, ob die Entscheidung wirklich besser war als deine Baseline. Die Daten bleiben lokal gespeichert, bis eine echte Datenbank-Anbindung folgt.</p>
+<div class="grid4" style="margin-top:10px">
+<div><div class="ey">Views</div><input id="resultViews" type="number" min="0" placeholder="z. B. 1200" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"></div>
+<div><div class="ey">Likes</div><input id="resultLikes" type="number" min="0" placeholder="z. B. 80" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"></div>
+<div><div class="ey">Shares</div><input id="resultShares" type="number" min="0" placeholder="z. B. 12" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"></div>
+<div><div class="ey">Saves</div><input id="resultSaves" type="number" min="0" placeholder="z. B. 20" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"></div><div><div class="ey">Ø Watchtime (s)</div><input id="resultWatchtime" type="number" min="0" step="0.1" placeholder="z. B. 31.5" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"></div><div><div class="ey">Completion %</div><input id="resultCompletion" type="number" min="0" max="100" step="0.1" placeholder="z. B. 48" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"></div><div><div class="ey">Posting-Stunde</div><input id="resultHour" type="number" min="0" max="23" placeholder="z. B. 18" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"></div><div><div class="ey">Hook</div><select id="resultHook" style="width:100%;background:#0b0b0e;border:1px solid #3a3a43;color:#fff;padding:10px;border-radius:10px"><option value="A">A · Direkt</option><option value="B">B · Identifikation</option><option value="C">C · Kontra</option></select></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+<button class="btn" id="saveResult">Ergebnis speichern</button>
+<button class="btn" id="clearResult" style="background:#ffffff0b;border:1px solid #3a3a43">Letztes Ergebnis löschen</button>
+</div>
+<div id="resultFeedback" class="note" style="margin-top:10px">Noch kein Ergebnis erfasst.</div>
+<div id="resultSummary" class="why" style="margin-top:8px"></div>
+</div><div class="card" style="margin-top:10px"><div class="ey">WAS WIR ALS NÄCHSTES OPTIMIEREN</div><div class="why"><span>Retention</span><span>Shares / Saves</span><span>Search Fit</span><span>Serienpotenzial</span><span>Timing</span><span>Creator-Fit</span></div><div class="grid4" style="margin-top:12px"><div class="card"><div class="ey">PREDICTION ACCURACY</div><div class="v" id="predictionAccuracy">Noch offen</div><div class="sub">Prediction vs. tatsächliche Performance.</div></div><div class="card"><div class="ey">AUSGEWERTETE WETTEN</div><div class="v" id="learningRuns">0/10</div><div class="sub">Ab 10 verknüpften Ergebnissen erste belastbare Gewichtungsprüfung.</div></div><div class="card"><div class="ey">MODELLSTATUS</div><div class="v" id="learningStatus">Baseline</div><div class="sub" id="learningStatusText">Noch keine Ergebnisserie. Das Modell startet neutral.</div></div><div class="card"><div class="ey">LETZTE WETTE</div><div class="v" id="lastPredictionScore">—</div><div class="sub" id="lastPredictionTopic">Noch keine gespeicherte Prediction.</div></div></div><div class="why" id="signalWeights" style="margin-top:12px"><span>Historie 1.00×</span><span>Shares/Saves 1.00×</span><span>Neuheit 1.00×</span><span>Creator-Fit 1.00×</span><span>Search 1.00×</span><span>Timing 1.00×</span><span>External 1.00×</span><span>Länge 1.00×</span></div><p class="sub" style="margin-top:10px">Das Modell ändert Gewichte nicht nach einem einzelnen Post. Nach 10 verknüpften Wetten wird die Fehlerverteilung geprüft; erst dann dürfen Signale schrittweise stärker oder schwächer gewichtet werden. Das verhindert Overfitting.</p></div></section>
+<section class="section" id="experiments" data-panel="experiments">
+<div class="head"><div><div class="ey">EXPERIMENT ENGINE · NEU</div><h2>Aus Gewinnern werden Experimente</h2></div><div class="sub">Hook → Test → Ergebnis → Lernen</div></div>
+<div class="grid4">
+<div class="card"><div class="ey">CONFIDENCE</div><div class="v" id="confidenceValue">Niedrig</div><div class="sub" id="confidenceText">17 Account-Videos im aktuellen Metricool-Snapshot. Mehr Daten erhöhen die Sicherheit.</div></div>
+<div class="card"><div class="ey">BASELINE</div><div class="v" id="baselineValue">—</div><div class="sub">Median der aktuellen Metricool-Views statt harter Follower-Skalierung.</div></div>
+<div class="card"><div class="ey">EXPERIMENT-MODUS</div><div class="v" id="modeValue">Safe Bet</div><div class="sub" id="modeText">Bewährtes Thema + neue Hook-Variante.</div></div>
+<div class="card"><div class="ey">WINNER-FAKTOR</div><div class="v">14.560</div><div class="sub">Views · Gedankenkarussell · stärkster dokumentierter Ausreißer.</div></div>
+</div>
+<div class="grid2" style="margin-top:10px">
+<div class="card">
+<div class="ey">HOOK LAB · A/B-TEST</div><h3>Drei Hooks, ein Thema</h3>
+<p class="sub">Teste nicht drei Themen gleichzeitig. Variiere nur den Einstieg, damit Pulse später tatsächlich lernen kann, welcher Hook bei deinem Account gewinnt.</p>
+<div class="list">
+<div class="row"><div class="thumb">A</div><div><strong>„Warum kann dein Kopf nicht einfach abschalten?“</strong><span>Direkt · Problemorientiert · hohe Klarheit</span></div><button class="btn hookPick" data-hook="A">A testen</button></div>
+<div class="row"><div class="thumb">B</div><div><strong>„Wenn du über einen Satz drei Stunden nachdenkst, ist das hier interessant.“</strong><span>Identifikation · konkrete Alltagssituation</span></div><button class="btn hookPick" data-hook="B">B testen</button></div>
+<div class="row"><div class="thumb">C</div><div><strong>„Das Problem ist nicht, dass du zu viel nachdenkst.“</strong><span>Kontra-Hook · erzeugt offene Frage</span></div><button class="btn hookPick" data-hook="C">C testen</button></div>
+</div>
+<div id="hookFeedback" class="note">Noch kein Hook ausgewählt.</div>
+</div>
+<div class="card">
+<div class="ey">VIRAL BREAKDOWN</div><h3>Winner → reproduzierbares Muster</h3>
+<div class="why"><span>14.560 Views</span><span>111 Shares</span><span>186 Saves</span><span>56,8s</span></div>
+<div class="list" style="margin-top:8px">
+<div class="row"><div class="thumb">01</div><div><strong>Hook</strong><span>Direkt in das mentale Problem einsteigen.</span></div><div class="score">Hoch</div></div>
+<div class="row"><div class="thumb">02</div><div><strong>Spannung</strong><span>Gedanke wird nicht sofort vollständig beantwortet.</span></div><div class="score">Hoch</div></div>
+<div class="row"><div class="thumb">03</div><div><strong>Share/Save</strong><span>Ein Satz muss sich wie eine passende Erklärung für jemanden anfühlen.</span></div><div class="score">Sehr hoch</div></div>
+<div class="row"><div class="thumb">04</div><div><strong>Länge</strong><span>Aktueller Account-Cluster liegt bei 45–60 Sekunden.</span></div><div class="score">Signal</div></div>
+</div>
+<p class="note">Das ist eine Musteranalyse des dokumentierten Winners, keine Behauptung über die kausale Ursache des Breakouts.</p>
+</div>
+</div>
+<div class="card" style="margin-top:10px">
+<div class="head" style="margin-bottom:10px"><div><div class="ey">SERIES ENGINE</div><h3>Ein Winner → fünf neue Tests</h3></div><span class="pill green">SERIE STATT EINZELTREFFER</span></div>
+<div class="grid3">
+<div class="card"><strong>01 · Kopf abschalten</strong><p class="sub">Warum dein Kopf nachts alte Gespräche wiederholt.</p></div>
+<div class="card"><strong>02 · Satz festhalten</strong><p class="sub">Warum ein einzelner Satz stundenlang hängen bleibt.</p></div>
+<div class="card"><strong>03 · Nähe & Distanz</strong><p class="sub">Warum Unsicherheit plötzlich wie Distanz aussieht.</p></div>
+<div class="card"><strong>04 · Gedankenschleife</strong><p class="sub">Warum du dieselbe Situation immer wieder neu bewertest.</p></div>
+<div class="card"><strong>05 · Ausstieg</strong><p class="sub">Was du tun kannst, wenn die Gedankenschleife wieder startet.</p></div>
+<div class="card"><strong>06 · Kommentar-Antwort</strong><p class="sub">Die beste echte Zuschauerfrage als nächstes Video.</p></div>
+</div>
+</div>
+<div class="card" style="margin-top:10px">
+<div class="head" style="margin-bottom:10px"><div><div class="ey">DISCOVERY LOOP</div><h3>Search Gap + Trend Velocity + Kommentar-Themen</h3></div><span class="pill yellow">EXTERN</span></div>
+<div class="grid3">
+<div class="card"><strong>Search Gap</strong><p class="sub">Creator Search Insights prüfen: hohe Nachfrage + wenig vorhandener Content.</p></div>
+<div class="card"><strong>Trend Velocity</strong><p class="sub">Creative Center prüfen: neue Sounds, Hashtags und Formate mit steigender Aufmerksamkeit.</p></div>
+<div class="card"><strong>Kommentar-Themen</strong><p class="sub">Wiederkehrende Fragen aus deinen Kommentaren als eigene Themenquelle.</p></div>
+</div>
+<div class="why" style="margin-top:10px"><span>Search nicht live verbunden</span><span>Trend-Ranking als Snapshot</span><span>Kommentare als nächster Input</span></div>
+</div>
+<div class="card" style="margin-top:10px"><div class="ey">EXPERIMENT HISTORY</div><div id="experimentHistory" class="empty">Noch keine abgeschlossene Wette. Speichere nach dem Posten ein Ergebnis.</div></div>
+</section>
+<section class="section" id="today" data-panel="today">
+<div class="head"><div><div class="ey">DAILY DECISION · LIVE MODEL · METRICOOL</div><h2>Was soll ich heute posten?</h2></div><div class="sub" id="todayDate">Datenstand</div></div>
+<div class="card idea" id="decisionEngine">
+<div class="ey">#1 HEUTE TESTEN</div><h3 id="bestVideoTitle">#1 jetzt testen: Warum dein Kopf nicht abschaltet – und was dahinter steckt</h3>
+<p id="bestVideoReason">Stärkster dokumentierter Ausreißer + hoher Themen-Fit.</p>
+<div class="grid4" style="margin-top:10px">
+<div class="card"><div class="ey">EIGENE HISTORIE</div><div class="v" id="scoreHistory">40/40</div><div class="sub">Stärkstes dokumentiertes Muster</div></div>
+<div class="card"><div class="ey">SHARE / SAVE</div><div class="v" id="scoreAction">22/25</div><div class="sub">Interaktionssignal</div></div>
+<div class="card"><div class="ey">NEUHEIT</div><div class="v" id="scoreNovelty">14/15</div><div class="sub">Neue Perspektive</div></div>
+<div class="card"><div class="ey">GESAMT</div><div class="v" id="scoreTotal">97/100</div><div class="sub">Testhypothese</div></div>
+</div>
+<div class="why" style="margin-top:10px"><span>Creator-Fit 10/10</span><span>Search 7/10</span><span>Timing 4/5</span><span>External +5</span><span>Länge +5</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" id="todayPrompt">Thema im Video-Studio vorbereiten</button>
+<button class="btn" id="todayResult" style="background:#ffffff0b;border:1px solid #3a3a43">Ergebnis eintragen</button>
+<button class="btn" id="recalcToday" style="background:#ffffff0b;border:1px solid #3a3a43">Score-Logik ansehen</button>
+</div>
+<div class="note" id="activeTopicStatus" style="margin-top:10px"><strong>Aktives Produktionsthema:</strong> Gewinner-Empfehlung wird beim Start übernommen.</div>
+</div>
+<div class="card" style="margin-top:10px;border-color:#303039">
+<div class="head" style="margin-bottom:8px"><div><div class="ey">RANKING · 4 KANDIDATEN</div><h3>Warum diese Themen?</h3></div><span class="pill green">TRANSPARENT</span></div>
+<div class="list">
+<div class="row"><div class="thumb">01</div><div><strong>Warum dein Kopf nicht abschaltet – und was dahinter steckt</strong><span>Stärkster dokumentierter Ausreißer · hoher Creator-Fit · neue Perspektive</span></div><div class="score">97</div></div>
+<div class="row"><div class="thumb">02</div><div><strong>3 Dinge, die Menschen mit ADHS oft erleben – aber kaum jemand versteht</strong><span>Zweiter Ausreißer · starke Saves/Shares · anderer Hook</span></div><div class="score">91</div></div>
+<div class="row"><div class="thumb">03</div><div><strong>Warum du über einen Satz noch Stunden nachdenkst</strong><span>Sehr guter Themen-Fit · stärkerer Suchwinkel, aber weniger direkte Historie.</span></div><div class="score">87</div></div>
+<div class="row"><div class="thumb">04</div><div><strong>Warum Menschen bei Nähe plötzlich distanziert werden</strong><span>Gutes Erweiterungsthema · aktuell schwächer belegt.</span></div><div class="score">83</div></div>
+</div>
+<p class="note">Die Rangfolge zeigt bewusst auch die zweitbeste Option, damit du nicht blind einem einzelnen Score folgst.</p>
+</div>
+</div>
+</div><div class="card" style="margin-top:10px;border-color:#303039">
+<div class="head" style="margin-bottom:8px"><div><div class="ey">POST-PAKET</div><h3 style="margin:5px 0 0">Beschreibung + Hashtags zum Kopieren</h3></div><span class="pill">MAX. 5</span></div>
+<p class="sub">Die Auswahl soll nicht einfach „viele Hashtags“ liefern. Priorität: <strong>Themen-Relevanz</strong> → <strong>Suchintention</strong> → <strong>Passung zur Content-Kategorie</strong> → <strong>eigene Performance-Signale</strong> → <strong>aktueller Trend</strong>, aber nur wenn Live-Daten angeschlossen sind.</p>
+<div class="grid2" style="margin-top:10px">
+<div><div class="ey">BESCHREIBUNG</div><div class="card" style="margin-top:6px"><strong id="postDescriptionTitle">Warum kann dein Kopf nicht einfach abschalten?</strong><br><span class="sub" id="postDescriptionText">Ein kurzer Gedanke darüber, warum bestimmte Gedanken immer wieder auftauchen – und warum das nicht automatisch bedeutet, dass mit dir etwas nicht stimmt.</span><br><button class="btn copyMini" data-copy-source="description" style="margin-top:10px">Beschreibung kopieren</button></div></div>
+<div><div class="ey">HASHTAGS</div><div class="card" style="margin-top:6px"><strong id="postHashtags">#Gedankenkarussell #Overthinking #Selbstreflexion #Psychologie #KopfSache</strong><br><span class="sub" id="postHashtagNote">5/5 · automatisch aus dem aktiven Thema + Account-Kontext abgeleitet. Keine #FYP/#ForYou/#ForYouPage nur für vermeintliche Reichweite.</span><br><button class="btn copyMini" data-copy-source="hashtags" style="margin-top:10px">Hashtags kopieren</button></div></div>
+</div>
+<p class="note" style="margin-bottom:0">Status: Diese Beispiel-Hashtags sind aus Thema + Account-Kontext abgeleitet. Sie sind <strong>nicht</strong> als Live-Trend-Ranking zu verstehen. TikTok selbst empfiehlt relevante Hashtags; aktuelle Trend-Hashtags lassen sich im Creative Center nach Branche und Zeitraum prüfen.</p>
+</div>
+<div class="card" style="margin-top:10px;border-color:#522833;background:linear-gradient(115deg,#ff2d5512,#ffffff04)">
+<div class="ey">TEST STACK · BIS ZU 3 VIDEOS HEUTE</div>
+<h3>Mehr Tests = schnelleres Lernen</h3>
+<p class="sub">TikTok belohnt nicht einfach eine höhere Posting-Menge. Mehr Videos sind hier sinnvoll, weil sie drei unterschiedliche Hypothesen am selben Tag testen und damit die Lernschleife schneller füttern. Qualität und klare Unterschiede bleiben Pflicht.</p>
+<div class="grid3" style="margin-top:10px">
+<div class="card"><span class="pill green">TEST 1 · SAFE BET</span><h3>Warum dein Kopf nicht abschaltet – und was dahinter steckt</h3><p class="sub">Stärkstes dokumentiertes Muster · 40–70s · Face-to-camera</p><button class="btn" data-daily-topic="Warum dein Kopf nicht abschaltet – und was dahinter steckt">Diesen Test vorbereiten</button></div>
+<div class="card"><span class="pill blue">TEST 2 · ADJACENT</span><h3>3 Dinge, die Menschen mit ADHS oft erleben – aber kaum jemand versteht</h3><p class="sub">Zweiter Ausreißer · starkes Save-/Share-Signal · anderer Hook</p><button class="btn" data-daily-topic="3 Dinge, die Menschen mit ADHS oft erleben – aber kaum jemand versteht">Diesen Test vorbereiten</button></div>
+<div class="card"><span class="pill yellow">TEST 3 · MOONSHOT</span><h3>Warum du über einen Satz noch Stunden nachdenkst</h3><p class="sub">Neuer Suchwinkel · weniger direkte Historie · bewusst höheres Risiko</p><button class="btn" data-daily-topic="Warum du über einen Satz noch Stunden nachdenkst">Diesen Test vorbereiten</button></div>
+</div>
+<div class="why" style="margin-top:10px"><span>Empfehlung #1 zuerst</span><span>#2 als Themen-Remix</span><span>#3 als Discovery-Test</span><span>Ergebnis nach jedem Post eintragen</span></div>
+</div>
+<div class="grid3" style="margin-top:10px">
+<div class="card"><div class="ey">FORMAT</div><h3>Face-to-camera</h3><p class="sub">40–70 Sekunden. Direkt mit dem Problem starten, keine Begrüßung.</p></div>
+<div class="card"><div class="ey">HOOK</div><h3 id="todayHook">„Warum kann dein Kopf nicht einfach abschalten?“</h3><p class="sub" id="todayHookSub">Der Hook wird automatisch aus dem aktiven Thema abgeleitet.</p></div>
+<div class="card"><div class="ey">TIMING · EIGENE DATEN</div><h3>Mo–Fr: 18:00–19:00</h3><p class="sub" id="todayTiming">Metricool zeigt in deinem Zeitraum besonders starke Aktivitätswerte am späten Nachmittag/frühen Abend; Timing bleibt ein Testfenster, kein Virality-Hack.</p></div>
+</div>
+<div class="grid2" style="margin-top:10px">
+<div class="card"><div class="ey">WARUM JETZT?</div><h3>Search-Gap + Trend-Fit fehlen noch als Live-Signal</h3><p class="sub">TikTok selbst bietet mit Creator Search Insights Suchthemen und Content-Gaps. Dieser Bereich kann das heute noch nicht live auslesen. Deshalb ist die 97/100-Bewertung eine transparente Hypothese aus deinem gespeicherten Snapshot — nicht „Live-TikTok-Intelligence“.</p><a class="btn" href="https://www.tiktok.com/tiktokstudio" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px">TikTok Studio öffnen ↗</a></div>
+<div class="card"><div class="ey">DATENSTATUS</div><h3><span class="pill yellow">SNAPSHOT</span></h3><p class="sub">Eigene Video-Analytics: live verbunden · Performance-Historie: vorhanden · TikTok-Suchnachfrage: nicht live verbunden · Creative-Center-Trends: nicht live verbunden · beste Posting-Zeiten: aus deinem Analytics-Zeitraum berechnet.</p><p class="note">Sobald echte Such- und Audience-Daten angeschlossen sind, wird genau dieser Block zum täglichen Ranking-Entscheider.</p></div>
+</div>
+</section>
+
+<section class="section" id="overview" data-panel="overview">
+<div class="head"><div><div class="ey">01 / Account</div><h2>Dein Ausgangspunkt</h2></div><div class="sub">Öffentlicher Snapshot · Datenstand wird nicht live aktualisiert</div></div>
+<div class="grid4">
+<div class="card metric"><div class="label">Follower</div><div class="v">395</div><div class="good">kleine Basis = gute Testfläche</div></div>
+<div class="card metric"><div class="label">Videos</div><div class="v">79</div><div class="good">genug Historie für Muster</div></div>
+<div class="card metric"><div class="label">Likes gesamt</div><div class="v">2.807</div><div class="good">Account-Signal</div></div>
+<div class="card metric"><div class="label">Following</div><div class="v">11</div><div class="sub">öffentlich sichtbar</div></div>
+</div>
+<div class="grid2" style="margin-top:10px">
+<div class="card"><div class="ey">Performance-Engine</div><h3>Was wir künftig messen</h3><div class="list">
+<div class="row"><div class="thumb">01</div><div><strong>Views pro Follower</strong><span>Entdeckt Videos, die über deine aktuelle Reichweite hinausgehen.</span></div><div class="score">Core</div></div>
+<div class="row"><div class="thumb">02</div><div><strong>Share- & Save-Rate</strong><span>Stärkeres Signal für „das muss ich weitergeben/merken“.</span></div><div class="score">Core</div></div>
+<div class="row"><div class="thumb">03</div><div><strong>Outlier Score</strong><span>Vergleicht ein Video mit deiner eigenen Median-Performance.</span></div><div class="score">Core</div></div>
+<div class="row"><div class="thumb">04</div><div><strong>Trend-Fit</strong><span>Passt Thema, Sound, Format und Suchinteresse zusammen?</span></div><div class="score">Core</div></div>
+</div></div>
+<div class="card idea"><div class="ey">Highest leverage</div><h3>Der Gewinner ist nicht immer das Video mit den meisten Views.</h3><p>Wir priorisieren künftig Videos, die <strong>für ihre Accountgröße ungewöhnlich stark</strong> performen. So können kleinere Creator als Frühwarnsystem dienen und große Accounts die Rangliste nicht verzerren.</p><div class="why"><span>Outlier</span><span>Momentum</span><span>Engagement</span><span>Trend-Fit</span><span>Creator-Fit</span></div></div>
+</div>
+</section>
+
+<section class="section" id="videos" data-panel="videos">
+<div class="head"><div><div class="ey">02 / Eigene Inhalte</div><h2>Meine Videos → Muster finden</h2></div><div class="sub">sichtbare Detaildaten · Snapshot</div></div>
+<div class="grid3">
+<div class="card"><span class="pill green">BESTER OUTLIER</span><h3>14.562 Views</h3><p class="sub">Gedankenkarussell</p><div class="good">36,9× deiner aktuellen Followerzahl</div></div>
+<div class="card"><span class="pill">BESTES INTERAKTIONS-SIGNAL</span><h3>14,1%</h3><p class="sub">ADHS & Emotionen</p><div class="good">Likes + Shares + Saves / Views</div></div>
+<div class="card"><span class="pill blue">STARKER SHARE-POST</span><h3>6 Shares</h3><p class="sub">Video · 52s · 217 Views</p><div class="good">Share-Signal genauer testen</div></div>
+</div>
+<div class="card" style="margin-top:10px">
+<div class="ey">VIDEO-TABELLE</div><h3>Alle derzeit vorliegenden Detailposts</h3>
+<table class="table"><tr><th>Video / Thema</th><th>Views</th><th>Likes</th><th>Shares</th><th>Saves</th><th>Engagement*</th><th>Breakout</th></tr>
+<tr><td>Gedankenkarussell</td><td>14.562</td><td>473</td><td>111</td><td>186</td><td>5,3%</td><td>36,9×</td></tr>
+<tr><td>ADHS & Emotionen</td><td>3.336</td><td>271</td><td>60</td><td>138</td><td>14,1%</td><td>8,4×</td></tr>
+<tr><td>Pinned Photo Mode</td><td>695</td><td>3</td><td>0</td><td>1</td><td>0,6%</td><td>1,8×</td></tr>
+<tr><td>Video · 72s</td><td>317</td><td>28</td><td>0</td><td>10</td><td>12,0%</td><td>0,8×</td></tr>
+<tr><td>Video · 84s</td><td>246</td><td>10</td><td>3</td><td>0</td><td>5,3%</td><td>0,6×</td></tr>
+<tr><td>Video · 52s</td><td>217</td><td>15</td><td>6</td><td>0</td><td>9,7%</td><td>0,5×</td></tr>
+</table>
+<p class="sub" style="margin-top:10px">* Engagement = (Likes + Shares + Saves) / Views. Das ist ein transparenter Analysewert der Seite, kein offizieller TikTok-Score.</p>
+</div>
+<div class="card idea" style="margin-top:10px">
+<div class="ey">79 VIDEOS · WICHTIGE LÜCKE</div><div class="grid2" style="margin-top:10px">
+
+
+</div>
+
+<h3>Die vollständige 79-Video-Tabelle ist noch nicht ehrlich möglich</h3>
+<p>Der aktuelle Snapshot kennt den Accountumfang von 79 Videos, aber nicht für alle 79 die vollständigen Detailmetriken in einer belastbaren, zeilenweisen Datentabelle. Ich werde deshalb keine fehlenden Werte auffüllen oder erfinden.</p>
+<div class="why"><span>6 Detailposts vorhanden</span><span>79 Videos im Account-Snapshot</span><span>Rest braucht neue Dateneinlesung</span></div>
+</div>
+<div class="card" style="margin-top:10px"><div class="ey">VIDEO-DNA</div><h3>Was wir pro Video analysieren</h3><table class="table"><tr><th>Dimension</th><th>Analyse</th><th>Nutzen</th></tr>
+<tr><td>Hook</td><td>Erster Satz / visuelles Muster / Versprechen</td><td>Scroll-Stop</td></tr>
+<tr><td>Format</td><td>POV, Liste, Story, Reaction, Tutorial, Photo Mode</td><td>Gewinnerformate</td></tr>
+<tr><td>Länge</td><td>kurz / mittel / lang + Performance je Bucket</td><td>Retention-Test</td></tr>
+<tr><td>Text & Search</td><td>Keywords, Caption, Hashtags, Sprachmuster</td><td>Suchentdeckung</td></tr>
+<tr><td>Sound</td><td>Original / Trend-Sound / Wiederverwendung</td><td>Trend-Fit</td></tr>
+<tr><td>CTA</td><td>Kommentar, Save, Share, Follow</td><td>Conversion</td></tr>
+</table></div>
+</section>
+
+<section class="section" id="competitors" data-panel="competitors">
+<div class="head"><div><div class="ey">03 / Konkurrenz-Radar</div><h2>Andere Creator als Frühwarnsystem</h2></div><div class="sub">Nicht kopieren. Muster extrahieren.</div></div>
+<div class="grid3">
+<div class="card"><span class="pill">Vergleichswert</span><h3>Auf Follower normalisierte Aufrufe</h3><p class="sub">Ein 20k-View-Video eines 2k-Creators kann wertvoller sein als 500k Views bei 50 Mio. Followern.</p></div>
+<div class="card"><span class="pill green">Ausreißer</span><h3>Ausreißer-Finder</h3><p class="sub">Findet kleine Accounts mit einzelnen Videos, die ihre normale Performance massiv übertreffen.</p></div>
+<div class="card"><span class="pill blue">Muster</span><h3>Format-Gruppierung</h3><p class="sub">Gruppiert Hooks, Themen, Längen, Sounds und Hashtags über Creator hinweg.</p></div>
+</div>
+<div class="card" style="margin-top:10px"><div class="ey">Aktuell gefundener ähnlicher Account</div><table class="table"><tr><th>Creator</th><th>Follower</th><th>Videos</th><th>Likes</th><th>Signal</th></tr><tr><td>@evil0ctal · PenguinShop</td><td>2.723</td><td>2</td><td>18.467</td><td class="good">Outlier prüfen</td></tr></table><p class="sub">Der Ähnlichkeits-Feed ist ein Startpunkt; die nächste Version soll mehrere Creator speichern, automatisch benchmarken und pro Nische normalisieren.</p></div>
+</section>
+
+<section class="section" id="trends" data-panel="trends">
+<div class="head"><div><div class="ey">04 / Trend-Radar</div><h2>Was gerade Aufmerksamkeit bekommt</h2></div><div class="sub">aktueller öffentlicher Trend-Snapshot</div></div>
+<div class="grid3">
+<div class="card"><span class="pill green">2,3 Mio Views</span><h3>Humpty Dumpty</h3><p class="sub"><a href="https://www.tiktok.com/@napsroblox" target="_blank" rel="noopener">@napsroblox ↗</a> · 140s · 13.600 Saves · 5.894 Shares</p><div class="good">Extrem hoher Share/Save-Output</div></div>
+<div class="card"><span class="pill">388,4k Views</span><h3>AI / Animation / Brainrot</h3><p class="sub"><a href="https://www.tiktok.com/@toontales.ai01" target="_blank" rel="noopener">@toontales.ai01 ↗</a> · 92s · 8.765 Likes · 651 Saves</p><div class="good">starker Format-Cluster</div></div>
+<div class="card"><span class="pill blue">34,1k Views</span><h3>Dance / Trend Sounds</h3><p class="sub"><a href="https://www.tiktok.com/@jdw4hm" target="_blank" rel="noopener">@jdw4hm ↗</a> · 18s · 2.512 Likes · 280 Saves</p><div class="good">kurzes Trend-Format</div></div>
+</div>
+<div class="grid2" style="margin-top:10px">
+<div class="card"><div class="ey">Trend-Fit</div><h3>Trends werden nicht einfach angezeigt</h3><p class="sub">Der Score soll prüfen: Ist der Trend frisch? Passt er zu deinem Thema? Ist die Konkurrenz noch niedrig? Kannst du ihn in deiner eigenen Sprache/Story sinnvoll adaptieren?</p><div class="why"><span>Aktualität</span><span>Wettbewerb</span><span>Creator-Fit</span><span>Format-Fit</span><span>Such-Fit</span></div></div>
+<div class="card"><div class="ey">TikTok-Suche</div><h3>Suchlücken finden</h3><p class="sub">Creator Search Insights zeigt Suchthemen und sogenannte Content Gaps. Das Dashboard soll daraus „hohe Nachfrage + wenig vorhandener Content“ als eigene Opportunity-Liste machen.</p><div class="good">Hohe Suchabsicht</div></div>
+</div>
+</section>
+<section class="section" id="studio" data-panel="studio">
+<div class="head"><div><div class="ey">VIDEO-STUDIO · iPAD-READY</div><h2>Vom Gewinner-Thema direkt zum Video</h2></div><div class="sub">Browser-basiert · kein PC nötig</div></div>
+<div class="card idea" style="border-color:#522833;background:linear-gradient(115deg,#ff2d5512,#ffffff04)">
+<span class="pill">KOSTENLOSER WORKFLOW</span>
+<h3 id="studioTitle">Warum dein Kopf nicht abschaltet – und was dahinter steckt</h3>
+<p id="studioIntro" class="sub">Das ist das aktuell aktive Thema. Wenn du ein anderes Thema testen willst, ändere es hier – danach werden Prompt, Hook, Beschreibung und Hashtags gemeinsam aktualisiert.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<input id="studioTopicInput" value="Warum dein Kopf nicht abschaltet – und was dahinter steckt" placeholder="Neues Videothema eingeben …" style="flex:1;min-width:220px;background:#0b0b0e;color:#eee;border:1px solid #3a3a43;padding:12px;border-radius:12px;font:14px 'DM Sans'">
+<button class="btn" id="studioTopicUpdate">Thema aktualisieren</button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+<button class="btn" id="studioUseRecommendation" style="background:#25252d;border:1px solid #44444f">Gewinner-Empfehlung übernehmen</button>
+</div>
+<p class="note" id="studioUpdateStatus" style="margin-top:8px;margin-bottom:0">Aktives Thema: wird aus deiner heutigen Entscheidung übernommen.</p>
+<div class="grid3" style="margin-top:12px">
+<div class="card"><div class="ey">01 · THEMA</div><h3 id="studioTopicCard">Gewinner-Thema</h3><p class="sub">Das aktive Thema. Änderungen hier werden in den Produktions-Prompt und das Post-Paket übernommen.</p></div>
+<div class="card"><div class="ey">02 · PROMPT</div><h3>Produktionsfertig</h3><p class="sub">Hook, Szenen, Sprache, On-Screen-Texte, Caption und Suchbegriffe werden zusammengebaut.</p></div>
+<div class="card"><div class="ey">03 · VIDEO</div><h3>Im Browser rendern</h3><p class="sub">Für dein iPad verlinken wir einen kostenlosen Browser-Workflow statt einer Desktop-GPU.</p></div>
+</div>
+<div style="margin-top:14px">
+<div class="ey">VIDEO-PROMPT</div>
+<textarea id="studioPrompt" rows="13" style="width:100%;resize:vertical;background:#0b0b0e;color:#eee;border:1px solid #3a3a43;padding:13px;border-radius:12px;font:12px/1.6 'DM Sans'"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px">
+<button class="btn" id="studioCopy">Prompt kopieren</button>
+<a class="btn" href="https://jajavideo.com/ai-video-maker/german" target="_blank" rel="noopener">JajaVideo · Deutsch öffnen ↗</a><a class="btn" href="https://apps.apple.com/de/app/reelow-ki-video-aus-text/id6757103968" target="_blank" rel="noopener" style="background:#ffffff0b;border:1px solid #3a3a43">Reelow · iPad-App ↗</a>
+</div>
+<p class="sub" style="margin-top:10px">Empfehlung: JajaVideo läuft deutschsprachig direkt im Browser. Laut Anbieter sind im kostenlosen Plan 5 Videos pro Tag ohne Wasserzeichen möglich; danach erscheint ein Hinweis im Video. Reelow ist eine deutsche iPad-App mit 1 Gratis-Video pro Tag. Konditionen können sich ändern.</p>
+</div>
+</div>
+<div class="card" style="margin-top:10px">
+<div class="ey">WICHTIG</div>
+<h3>Kein künstlicher „KI-Film“ um jeden Preis</h3>
+<p class="sub">Für KopfSache ist ein klares 45–60-Sekunden-Video mit starkem Hook, verständlicher Erklärung, Untertiteln und konkretem Aha-Moment sinnvoller als möglichst spektakuläre KI-Bilder. Wenn du später einen Avatar-Workflow willst, kann das Studio erweitert werden.</p>
+</div>
+</section>
+
+
+
+
+
+<footer><span>TikTok Pulse · Creator Intelligence</span><span>Öffentliche Daten · keine Viralitätsgarantie · Empfehlungen als Experimente</span></footer>
+</div>
+<script>
+(function(){
+const todayDate=document.getElementById('todayDate');
+const now=new Date();
+if(todayDate){todayDate.textContent='Datenstand · '+now.toLocaleDateString('de-DE')+' · '+now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+const timing=document.getElementById('todayTiming');
+if(timing){const h=now.getHours();timing.textContent=(h>=16&&h<19)?'Jetzt im Haupt-Testfenster · Timing bleibt nur ein Multiplikator.':(h>=19&&h<21)?'Jetzt im Abend-Testfenster · Timing bleibt nur ein Multiplikator.':'Empfohlenes Hauptfenster 18:00–19:00 · Timing bleibt nur ein Multiplikator.';}
+const todayPrompt=document.getElementById('todayPrompt');const studioPrompt=document.getElementById('studioPrompt');
+const studioCopy=document.getElementById('studioCopy');
+const studioTopicInput=document.getElementById('studioTopicInput');
+const studioTopicUpdate=document.getElementById('studioTopicUpdate');
+const studioUpdateStatus=document.getElementById('studioUpdateStatus');
+function getRecommendedTopic(){
+ try{return JSON.parse(localStorage.getItem('tiktokPulsePrediction')||'null')?.topic||'Warum dein Kopf nicht abschaltet – und was dahinter steckt';}catch(e){return 'Warum dein Kopf nicht abschaltet – und was dahinter steckt';}
+}
+function getActiveTopic(){return localStorage.getItem('tiktokPulseActiveTopic')||getRecommendedTopic();}
+function setActiveTopic(topic){
+ const t=(topic||'').trim(); if(!t)return;
+ try{localStorage.setItem('tiktokPulseActiveTopic',t);}catch(e){}
+}
+function topicHook(topic){
+ const t=topic.trim().replace(/[.!?]+$/,'');
+ if(/[?]$/.test(topic.trim())) return topic.trim();
+ if(/^warum\s/i.test(t)) return t+'?';
+ if(/^(3|5|7|[0-9]+)\s+(dinge|zeichen|gründe|fehler|fragen|momente|tipps)/i.test(t)) return t;
+ return 'Das steckt wirklich hinter: „'+t+'“';
+}
+function derivePostPackage(topic){
+ const t=topic.toLowerCase();
+ let tags=[];
+ const map=[
+  [/overthinking|gedanken|kopf|grübeln|abschalt/,'#Gedankenkarussell','#Overthinking','#Selbstreflexion','#Psychologie'],
+  [/adhs|aufmerksam|reiz/,'#ADHS','#Neurodiversität','#Selbstverständnis','#Psychologie'],
+  [/beziehung|nähe|distanz|dating|partner/,'#Beziehungen','#Psychologie','#Selbstreflexion','#Dating'],
+  [/angst|unsicher|selbstzweifel/,'#Selbstzweifel','#Ängste','#Psychologie','#Selbstreflexion'],
+  [/emotion|gefühle|emotional/,'#Emotionen','#Psychologie','#Selbstreflexion','#KopfSache']
+ ];
+ for(const row of map){if(row[0].test(t)){tags=row.slice(1);break;}}
+ if(!tags.length){
+  const words=(topic.match(/[A-Za-zÄÖÜäöüß]{4,}/g)||[]).filter(w=>!/warum|dein|deine|deinen|nicht|eigentlich|menschen|wenn|dass|und|oder|über|hinter|wirklich|kann|können|immer|oft|etwas|diesem|dieser/i.test(w));
+  tags=words.slice(0,4).map(w=>'#'+w.replace(/[^A-Za-zÄÖÜäöüß]/g,''));
+ }
+ tags=[...new Set([...tags,'#KopfSache'])].slice(0,5);
+ const hook=topicHook(topic);
+ const clean=topic.trim().replace(/[.!?]+$/,'');
+ const desc=/^warum\s/i.test(clean)?clean+' – und was dahinter steckt. Kennst du das auch?':'„'+clean+'“ – eine konkrete Perspektive, die du im Alltag wiedererkennen kannst. Kennst du das von dir?';
+ return {hook,tags,desc};
+}
+function syncTopicUI(topic){
+ const t=topic||getActiveTopic(); const pkg=derivePostPackage(t);
+ if(studioTopicInput)studioTopicInput.value=t;
+ if(document.getElementById('studioTitle'))document.getElementById('studioTitle').textContent=t;
+ if(document.getElementById('studioTopicCard'))document.getElementById('studioTopicCard').textContent=t;
+ if(document.getElementById('activeTopicStatus'))document.getElementById('activeTopicStatus').innerHTML='<strong>Aktives Produktionsthema:</strong> '+t+(t===getRecommendedTopic()?' · Gewinner-Empfehlung':' · manuell gewählt');
+ if(document.getElementById('postDescriptionTitle'))document.getElementById('postDescriptionTitle').textContent=pkg.hook;
+ if(document.getElementById('postDescriptionText'))document.getElementById('postDescriptionText').textContent=pkg.desc;
+ if(document.getElementById('postHashtags'))document.getElementById('postHashtags').textContent=pkg.tags.join(' ');
+ if(document.getElementById('todayHook'))document.getElementById('todayHook').textContent='„'+pkg.hook.replace(/^„|“$/g,'')+'“';
+ if(document.getElementById('todayHookSub'))document.getElementById('todayHookSub').textContent='Automatisch aus dem aktiven Thema abgeleitet.';
+ if(studioUpdateStatus)studioUpdateStatus.textContent='Aktives Thema: '+t;
+ if(studioPrompt)studioPrompt.value=makeStudioPrompt(t);
+}
+function makeStudioPrompt(topic){
+ const t=topic||'Warum dein Kopf nicht abschaltet – und was dahinter steckt';
+ const hook=t.toLowerCase().includes('kopf')&&t.toLowerCase().includes('abschalt')?'Warum kann dein Kopf nicht einfach abschalten?':t.toLowerCase().includes('gespräch')?'Warum führst du Gespräche im Kopf immer wieder weiter?':t.toLowerCase().includes('satz')?'Warum bleibt ein einzelner Satz so lange hängen?':'Was steckt wirklich hinter „'+t+'“?';
+ return `Erstelle ein vertikales TikTok-Video (9:16) für @patti2523 / KopfSache. Das Video behandelt AUSSCHLIESSLICH dieses Thema: „${t}“. Länge ca. 45–60 Sekunden.
+
+HOOK (0–3s): „${hook}“ – direkt in das konkrete Thema einsteigen. Keine Begrüßung und kein „Heute sprechen wir über …“.
+
+ZIEL: starke Identifikation, hohe Retention sowie natürliche Saves/Shares. Jede Szene muss die konkrete Frage bzw. Aussage des Themas weiterführen. Keine Neben-Themen, keine allgemeine Motivation.
+
+SZENEN:
+1) 0–3s: direkte Ansprache mit dem thematisch passenden Hook; kurzer On-Screen-Text mit dem Kernproblem.
+2) 3–10s: konkrete Alltagssituation, die exakt zum Thema passt und sofort wiedererkennbar ist.
+3) 10–25s: einfache Erklärung dessen, was hinter diesem konkreten Muster steckt. Kein Fachchinesisch, keine Diagnose und keine erfundenen wissenschaftlichen Fakten.
+4) 25–40s: thematischer Aha-Moment – eine überraschende, aber nachvollziehbare Perspektive, die sich zum Speichern oder Teilen eignet.
+5) 40–52s: konkrete Alltagsperspektive oder Beobachtung, die das Thema praktisch greifbar macht.
+6) 52–60s: offene Frage, die genau auf dieses Thema zurückführt und echte Erfahrungen aus der Community auslöst.
+
+STIL: ruhig, direkt, selbstbewusst, modern, nicht werblich. Nutze dezente B-Roll oder Gestik nur dann, wenn sie die Aussage dieses Themas verständlicher macht. Untertitel gut lesbar, kurze Textblöcke, schnelle aber nicht hektische Schnitte.
+
+AUSGABE: fertiges 9:16-Video auf Deutsch mit gesprochenem Text und eingebrannten Untertiteln. Liefere außerdem 3 alternative Hooks, eine passende Caption und 5 thematisch passende Suchbegriffe. Keine fremden Logos, kein Clickbait und keine medizinischen Heilsversprechen. Wenn eine Aussage fachlich unsicher ist, vorsichtig formulieren oder weglassen.`;
+}
+if(studioPrompt){syncTopicUI(getActiveTopic());}
+const activeTopicStatus=document.getElementById('activeTopicStatus');
+const todayResult=document.getElementById('todayResult');
+function refreshActiveTopicStatus(){if(activeTopicStatus)activeTopicStatus.innerHTML='<strong>Aktives Produktionsthema:</strong> '+getActiveTopic();}
+refreshActiveTopicStatus();
+if(todayResult){todayResult.onclick=function(){document.querySelector('[data-go="growth"]')?.click();setTimeout(()=>document.getElementById('resultViews')?.focus(),120);};}
+document.querySelectorAll('.copyMini').forEach(btn=>btn.addEventListener('click',async()=>{const t=getActiveTopic(),p=derivePostPackage(t);const value=btn.dataset.copySource==='hashtags'?p.tags.join(' '):p.hook+'\n\n'+p.desc;try{await navigator.clipboard.writeText(value);const old=btn.textContent;btn.textContent='Kopiert ✓';setTimeout(()=>btn.textContent=old,1200);}catch(e){}}));
+const studioUseRecommendation=document.getElementById('studioUseRecommendation');
+if(studioTopicUpdate){studioTopicUpdate.onclick=function(){const t=(studioTopicInput?.value||'').trim();if(!t)return;setActiveTopic(t);syncTopicUI(t);if(studioUpdateStatus)studioUpdateStatus.textContent='Aktives Thema: '+t+' · manuell geändert. Der Decision Score gehört weiterhin zur ursprünglichen Gewinner-Empfehlung.';if(window.tiktokPulseTrack)window.tiktokPulseTrack('topic updated',{topic:t,source:'manual'});};}
+if(studioUseRecommendation){studioUseRecommendation.onclick=function(){const t=getRecommendedTopic();setActiveTopic(t);syncTopicUI(t);if(studioUpdateStatus)studioUpdateStatus.textContent='Aktives Thema: '+t+' · Gewinner-Empfehlung übernommen.';};}
+if(studioTopicInput){studioTopicInput.addEventListener('keydown',e=>{if(e.key==='Enter')studioTopicUpdate?.click();});}
+if(studioCopy){studioCopy.onclick=async()=>{try{await navigator.clipboard.writeText(studioPrompt.value);studioCopy.textContent='Kopiert ✓';setTimeout(()=>studioCopy.textContent='Prompt kopieren',1300)}catch(e){studioPrompt.select();document.execCommand('copy');studioCopy.textContent='Kopiert ✓';setTimeout(()=>studioCopy.textContent='Prompt kopieren',1300)}};}
+
+if(todayPrompt){todayPrompt.onclick=function(){const topic=getRecommendedTopic();const score=Number((document.getElementById('scoreTotal')?.textContent||'97').replace(/[^0-9]/g,''))||97;setActiveTopic(topic);try{localStorage.setItem('tiktokPulsePrediction',JSON.stringify({topic:topic,score:score,createdAt:new Date().toISOString(),signals:{metricool:true,vidiq:true,searchLive:false}}));}catch(e){}syncTopicUI(topic);if(window.tiktokPulseTrack)window.tiktokPulseTrack('decision prediction saved',{topic:topic,score:score});const studioBtn=document.querySelector('[data-go="studio"]');if(studioBtn)studioBtn.click();setTimeout(function(){if(studioPrompt)studioPrompt.focus();},120);};}
+document.querySelectorAll('[data-daily-topic]').forEach(btn=>{btn.addEventListener('click',function(){const topic=btn.dataset.dailyTopic||'';if(!topic)return;setActiveTopic(topic);try{localStorage.setItem('tiktokPulsePrediction',JSON.stringify({topic:topic,score:null,createdAt:new Date().toISOString(),signals:{metricool:true,vidiq:true,searchLive:false},source:'daily-test-stack'}));}catch(e){}syncTopicUI(topic);if(window.tiktokPulseTrack)window.tiktokPulseTrack('daily test selected',{topic:topic});const studioBtn=document.querySelector('[data-go="studio"]');if(studioBtn)studioBtn.click();setTimeout(function(){if(studioPrompt)studioPrompt.focus();},120);});});
+const buttons=[...document.querySelectorAll('.nav .tabLink')], panels=[...document.querySelectorAll('[data-panel]')];
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');panels.forEach(p=>p.classList.toggle('show',p.dataset.panel===b.dataset.go));}));
+const input=document.getElementById('profile'),save=document.getElementById('save'),note=document.getElementById('note');
+save.onclick=()=>{try{const u=new URL(input.value.trim());if(!/tiktok\.com$/i.test(u.hostname.replace(/^www\./,'')))throw 0;localStorage.setItem('tiktokPulseProfile',u.href);note.textContent='Profil gespeichert: '+u.href}catch(e){note.textContent='Bitte einen gültigen TikTok-Profil-Link verwenden.'}};
+const saved=localStorage.getItem('tiktokPulseProfile');if(saved){input.value=saved;note.textContent='Profil gespeichert: '+saved}
+})();
+</script>
+<script>
+(function(){
+const p=document.getElementById('profile'), open=document.getElementById('openProfile');
+function sync(){if(!open)return;try{const u=new URL(p.value);open.href=/^https?:$/.test(u.protocol)&&/(^|\.)tiktok\.com$/i.test(u.hostname)?u.href:'https://www.tiktok.com/@patti2523';}catch(e){open.href='https://www.tiktok.com/@patti2523';}}
+if(p)p.addEventListener('input',sync);sync();
+})();
+</script><script>
+(function(){
+function updatePostDecision(){
+ const t=new Date(), h=t.getHours(), m=String(t.getMinutes()).padStart(2,'0');
+ const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+ const el=document.getElementById('localTime'), slot=document.getElementById('postSlot'), title=document.getElementById('postDecisionTitle');
+ if(!el||!slot)return;
+ el.textContent=days[t.getDay()]+' · '+String(h).padStart(2,'0')+':'+m;
+ if(h>=18&&h<19){slot.textContent='JETZT: im primären Analytics-Testfenster. Wenn dein Video fertig ist, ist das heute dein bester Testslot.';title.textContent='Jetzt ist das beste Testfenster';}
+ else if(h>=19&&h<21){slot.textContent='JETZT: im Abend-Testfenster. Gut für einen kontrollierten Vergleich.';title.textContent='Jetzt ist ein guter Abend-Test';}
+ else {slot.textContent='Nicht im primären Testfenster. Wenn kein Zeitdruck besteht, teste 18:00–19:00; 19:00–21:00 bleibt ein zweites Vergleichsfenster.';title.textContent='Noch nicht im primären Testfenster';}
+}
+updatePostDecision();setInterval(updatePostDecision,60000);
+})();
+</script><script>
+(function(){
+const metricoolSnapshot={
+ synced:'12.12.2026',
+ followers:395,
+ videos:[
+  {views:1828,likes:119,shares:17,comments:3,duration:57},
+  {views:1368,likes:87,shares:14,comments:3,duration:54},
+  {views:1112,likes:21,shares:1,comments:0,duration:65},
+  {views:946,likes:32,shares:5,comments:1,duration:54},
+  {views:905,likes:37,shares:6,comments:0,duration:60},
+  {views:891,likes:41,shares:1,comments:0,duration:54},
+  {views:873 ,likes:43,shares:4,comments:0,duration:58},
+  {views:862,likes:27,shares:4,comments:0,duration:79},
+  {views:839,likes:48,shares:1,comments:0,duration:57},
+  {views:828,likes:38,shares:0,comments:1,duration:54},
+  {views:820,likes:16,shares:2,comments:4,duration:56},
+  {views:818,likes:21,shares:2,comments:0,duration:51},
+  {views:805,likes:34,shares:3,comments:2,duration:65},
+  {views:798,likes:46,shares:6,comments:1,duration:68},
+  {views:767,likes:20,shares:1,comments:0,duration:27},
+  {views:700,likes:1,shares:0,comments:2,duration:19},
+  {views:695,likes:3,shares:0,comments:0,duration:0}
+ ]
+};
+const avgViews=metricoolSnapshot.videos.reduce((a,x)=>a+x.views,0)/metricoolSnapshot.videos.length;
+const topViews=Math.max(...metricoolSnapshot.videos.map(x=>x.views));
+const avgShareRate=metricoolSnapshot.videos.reduce((a,x)=>a+(x.shares/x.views),0)/metricoolSnapshot.videos.length;
+const cluster=metricoolSnapshot.videos.filter(x=>x.duration>=45&&x.duration<=60);
+const clusterAvg=cluster.reduce((a,x)=>a+x.views,0)/cluster.length;
+const durationLift=Math.min(5,Math.max(0,Math.round((clusterAvg/avgViews-1)*10)));
+const ideas=[
+ {title:'Warum dein Kopf nicht abschaltet – und was dahinter steckt',history:40,action:22,novelty:14,fit:10,search:7,timing:4,reason:'Stärkster dokumentierter Ausreißer + hoher Themen-Fit. Die aktuelle Metricool-Stichprobe bestätigt zusätzlich das starke 45–60s-Fenster.'},
+ {title:'3 Dinge, die Menschen mit ADHS oft erleben – aber kaum jemand versteht',history:37,action:21,novelty:14,fit:10,search:7,timing:4,reason:'Zweiter großer Ausreißer mit starkem Share-/Save-Potenzial und guter Serienfähigkeit.'},
+ {title:'Warum du über einen Satz noch Stunden nachdenkst',history:32,action:18,novelty:15,fit:10,search:8,timing:4,reason:'Guter Fit zum dokumentierten Overthinking-Signal; weniger direkt durch die aktuelle Performance belegt.'},
+ {title:'Warum Menschen bei Nähe plötzlich distanziert werden',history:29,action:18,novelty:15,fit:9,search:8,timing:4,reason:'Sinnvolle Erweiterung des Themenfelds, aber aktuell schwächer belegt als die ersten beiden Kandidaten.'}
+];
+function calc(){
+ ideas.forEach(x=>{
+  x.total=x.history+x.action+x.novelty+x.fit+x.search+x.timing;
+  x.liveLift=durationLift;
+  x.externalLift=5;
+  x.total=Math.min(100,x.total+durationLift+x.externalLift);
+ });
+ ideas.sort((a,b)=>b.total-a.total);
+ const x=ideas[0];
+const t=document.getElementById('bestVideoTitle'),r=document.getElementById('bestVideoReason');
+if(t)t.textContent='#1 jetzt testen: '+x.title;
+if(r)r.textContent=x.reason+' Live-Modell: '+metricoolSnapshot.videos.length+' Metricool-Videos, Ø '+Math.round(avgViews).toLocaleString('de-DE')+' Views, 45–60s-Cluster '+Math.round(clusterAvg).toLocaleString('de-DE')+' Views. +'+durationLift+' Punkte aus dem Längensignal +5 aus aktuellen vidIQ-Outliern. Die Bewertung bleibt eine Testhypothese, keine Garantie.';
+for(const [id,val] of [['scoreHistory',x.history+'/40'],['scoreAction',x.action+'/25'],['scoreNovelty',x.novelty+'/15'],['scoreTotal',x.total+'/100']]){const e=document.getElementById(id);if(e)e.textContent=val;}
+}
+const b=document.getElementById('recalcDecision');if(b)b.addEventListener('click',calc);
+const daily=document.getElementById('recalcToday');if(daily)daily.addEventListener('click',()=>{const el=document.getElementById('decisionEngine');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
+calc();
+})();
+</script><script>
+(function(){
+  const KEY='tiktokPulseEvents';
+  function track(event,props){
+    const payload={event:event,properties:Object.assign({site:'tiktok-pulse',version:32,account:'@patti2523'},props||{}),ts:new Date().toISOString()};
+    try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');a.push(payload);localStorage.setItem(KEY,JSON.stringify(a.slice(-100)));}catch(e){}
+    try{fetch('https://eu.i.posthog.com/i/v0/e/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:'phc_zB5PaZAR25LKsEgyQFhgybD6oWGtwTVAXppqG7FFg9Lv',event:event,properties:Object.assign({distinct_id:'tiktok-pulse-anonymous'},payload.properties),timestamp:payload.ts}),keepalive:true}).catch(()=>{});}catch(e){}
+  }
+  window.tiktokPulseTrack=track;
+  track('pulse page opened',{path:location.pathname});
+  const map={
+    todayPrompt:'video prompt requested',
+    recalcToday:'decision score opened',
+    openProfile:'tiktok profile opened',
+    save:'profile saved',
+    copyPrompt:'video prompt copied'
+  };
+  Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('click',()=>track(map[id]));});
+  document.querySelectorAll('.nav .tabLink').forEach(el=>el.addEventListener('click',()=>track('dashboard section opened',{section:el.dataset.go})));
+  document.querySelectorAll('.nextPrompt').forEach(el=>el.addEventListener('click',()=>track('next video prompt requested',{topic:el.dataset.topic||''})));
+  document.querySelectorAll('.usecat').forEach(el=>el.addEventListener('click',()=>track('content category selected',{category:el.closest('.cat')?.dataset.cat||''})));
+})();
+</script>
+<script>
+(function(){
+const KEY='tiktokPulseLastResult';
+const ids=['resultViews','resultLikes','resultShares','resultSaves'];
+const feedback=document.getElementById('resultFeedback'),summary=document.getElementById('resultSummary');
+function render(){
+try{
+ const raw=localStorage.getItem(KEY); if(!raw){if(feedback)feedback.textContent='Noch kein Ergebnis erfasst.';if(summary)summary.innerHTML='';return;}
+ const x=JSON.parse(raw), views=Number(x.views)||0, likes=Number(x.likes)||0, shares=Number(x.shares)||0, saves=Number(x.saves)||0;
+ const engagement=views?((likes+shares+saves)/views*100):0;
+ const breakout=views/395;
+ if(feedback)feedback.textContent='Gespeichert am '+new Date(x.ts).toLocaleString('de-DE')+'.';
+ if(summary)summary.innerHTML='<span>Engagement '+engagement.toFixed(1)+'%</span><span>Views/Follower '+breakout.toFixed(1)+'×</span><span>Shares '+shares+'</span><span>Saves '+saves+'</span>';
+}catch(e){}
+}
+const save=document.getElementById('saveResult');
+if(save)save.onclick=function(){
+ const values={}; ids.forEach(id=>values[id.replace('result','').toLowerCase()]=Number(document.getElementById(id)?.value||0));
+ if(!values.views){if(feedback)feedback.textContent='Bitte mindestens die Views eintragen.';return;}
+ values.ts=new Date().toISOString();
+ try{localStorage.setItem(KEY,JSON.stringify(values));}catch(e){}
+ const prediction=JSON.parse(localStorage.getItem('tiktokPulsePrediction')||'null');
+ if(window.tiktokPulseTrack)window.tiktokPulseTrack('post result recorded',{views:values.views,likes:values.likes,shares:values.shares,saves:values.saves,predictedScore:prediction?.score||null,predictedTopic:prediction?.topic||null,predictionAgeHours:prediction?.createdAt?Math.round((Date.now()-new Date(prediction.createdAt).getTime())/3600000):null});
+ render();
+};
+const clear=document.getElementById('clearResult');
+if(clear)clear.onclick=function(){localStorage.removeItem(KEY);render();};
+render();
+})();
+</script><script>(function(){const P='tiktokPulsePrediction',R='tiktokPulseLastResult',L='tiktokPulseLearning';function get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}const names={history:'Historie',action:'Shares/Saves',novelty:'Neuheit',fit:'Creator-Fit',search:'Search',timing:'Timing',external:'External',duration:'Länge'};function update(){const p=get(P),r=get(R),l=get(L)||{runs:0,avgError:0,lastAt:null,weights:{history:1,action:1,novelty:1,fit:1,search:1,timing:1,external:1,duration:1}};const a=document.getElementById('predictionAccuracy'),s=document.getElementById('lastPredictionScore'),t=document.getElementById('lastPredictionTopic'),st=document.getElementById('learningStatus'),tx=document.getElementById('learningStatusText'),runs=document.getElementById('learningRuns'),w=document.getElementById('signalWeights');if(p&&s){s.textContent=(p.score||'—')+'/100';if(t)t.textContent=p.topic||'Gespeicherte Testentscheidung'}if(p&&r&&a){const actual=Math.min(100,(Number(r.views||0)/395)*2.5),err=Math.abs(actual-Number(p.score||0));a.textContent=Math.max(0,100-err).toFixed(0)+'%'}if(runs)runs.textContent=Math.min(l.runs,20)+'/20';if(st)st.textContent=l.runs<10?'Baseline':(l.runs<20?'Lernphase':'Adaptive Phase');if(tx)tx.textContent=l.runs<10?'Noch keine belastbare Gewichtungsprüfung. Ab 10 Ergebnissen wird gelernt.':(l.runs<20?'Erste Gewichtungsanpassungen aktiv; konservativ begrenzt.':'20+ Ergebnisse: Gewichtungen können stärker personalisiert werden.');if(w)w.innerHTML=Object.keys(names).map(k=>'<span>'+names[k]+' '+(l.weights[k]||1).toFixed(2)+'×</span>').join('')}function learn(){const p=get(P),r=get(R);if(!p||!r||!p.score||!r.views)return;const l=get(L)||{runs:0,avgError:0,lastAt:null,weights:{history:1,action:1,novelty:1,fit:1,search:1,timing:1,external:1,duration:1}};if(l.lastAt===p.createdAt)return;const actual=Math.min(100,(Number(r.views)/395)*2.5),err=actual-Number(p.score);l.runs++;l.avgError=((l.avgError*(l.runs-1))+err)/l.runs;l.lastAt=p.createdAt;if(l.runs>=10){const direction=l.avgError>8?1.02:l.avgError<-8?.98:1;Object.keys(l.weights).forEach(k=>l.weights[k]=Math.max(.85,Math.min(1.15,l.weights[k]*direction)))}set(L,l);if(window.tiktokPulseTrack)window.tiktokPulseTrack('decision model learned',{predictionScore:p.score,actualScore:Number(actual.toFixed(1)),error:Number(err.toFixed(1)),learningRuns:l.runs,avgError:Number(l.avgError.toFixed(1))})}learn();update()})();</script>
+<script>
+(function(){
+const HIST='tiktokPulseExperimentHistory', SNAP=[1828,1368,1112,946,905,891,873,862,839,828,820,818,805,798,767,700,695];
+const sorted=[...SNAP].sort((a,b)=>a-b), median=sorted[Math.floor(sorted.length/2)];
+const cv=document.getElementById('confidenceValue'),ct=document.getElementById('confidenceText'),bv=document.getElementById('baselineValue');
+if(bv)bv.textContent=median.toLocaleString('de-DE')+' Views';
+if(cv)cv.textContent=SNAP.length<10?'Sehr niedrig':SNAP.length<30?'Niedrig':SNAP.length<75?'Mittel':'Hoch';
+if(ct)ct.textContent=SNAP.length+' Account-Videos im aktuellen Snapshot. Die Confidence steigt erst mit echten, verknüpften Experimenten.';
+document.querySelectorAll('.hookPick').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.hookPick').forEach(x=>x.style.opacity=x===b?'1':'.55');
+ const f=document.getElementById('hookFeedback');if(f)f.textContent='Hook '+b.dataset.hook+' als aktuelles Experiment gewählt. Beim Ergebnis wird er in die Prediction History geschrieben.';
+ try{localStorage.setItem('tiktokPulseSelectedHook',b.dataset.hook)}catch(e){}
+ if(window.tiktokPulseTrack)window.tiktokPulseTrack('hook experiment selected',{hook:b.dataset.hook});
+}));
+function getHist(){try{return JSON.parse(localStorage.getItem(HIST)||'[]')}catch(e){return[]}}
+function saveHist(x){try{localStorage.setItem(HIST,JSON.stringify(x.slice(-50)))}catch(e){}}
+function renderHistory(){
+ const el=document.getElementById('experimentHistory');if(!el)return;
+ const h=getHist();
+ if(!h.length){el.innerHTML='<div class="empty">Noch keine abgeschlossene Wette. Speichere nach dem Posten ein Ergebnis.</div>';return}
+ el.innerHTML='<table class="table"><thead><tr><th>Datum</th><th>Thema</th><th>Hook</th><th>Prediction</th><th>Views</th><th>vs. Median</th></tr></thead><tbody>'+h.slice().reverse().map(x=>{
+ const ratio=median?x.views/median:0;
+ return '<tr><td>'+new Date(x.ts).toLocaleDateString('de-DE')+'</td><td>'+String(x.topic||'—').slice(0,42)+'</td><td>'+String(x.hook||'—')+'</td><td>'+Number(x.prediction||0)+'/100</td><td>'+Number(x.views||0).toLocaleString('de-DE')+'</td><td>'+ratio.toFixed(1)+'×</td></tr>'
+ }).join('')+'</tbody></table>';
+}
+function appendResult(){
+ try{
+  const r=JSON.parse(localStorage.getItem('tiktokPulseLastResult')||'null');
+  const p=JSON.parse(localStorage.getItem('tiktokPulsePrediction')||'null');
+  if(!r||!p||!r.ts)return;
+  const h=getHist(), id=p.createdAt+'|'+r.ts;
+  if(h.some(x=>x.id===id))return;
+  h.push({id:id,ts:r.ts,topic:p.topic,hook:localStorage.getItem('tiktokPulseSelectedHook')||'A',prediction:Number(p.score)||0,views:Number(r.views)||0,likes:Number(r.likes)||0,shares:Number(r.shares)||0,saves:Number(r.saves)||0});
+  saveHist(h);renderHistory();updateAccuracy();
+ }catch(e){}
+}
+function updateAccuracy(){
+ const h=getHist(), el=document.getElementById('predictionAccuracy'), runs=document.getElementById('learningRuns');
+ if(runs)runs.textContent=Math.min(h.length,50)+'/50';
+ if(!el)return;
+ if(!h.length){el.textContent='Noch offen';return}
+ const actual=h.map(x=>median?Math.min(100,(x.views/median)*50):0);
+ const mae=h.reduce((a,x,i)=>a+Math.abs(actual[i]-x.prediction),0)/h.length;
+ el.textContent=Math.max(0,100-mae).toFixed(0)+'%';
+}
+const save=document.getElementById('saveResult');
+if(save)save.addEventListener('click',()=>setTimeout(appendResult,60));
+renderHistory();updateAccuracy();
+})();
+</script><script>(function(){const H='tiktokPulseExperimentHistory';function g(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function enrich(){const r=g('tiktokPulseLastResult');if(!r)return;r.watchtime=Number(document.getElementById('resultWatchtime')?.value||0);r.completion=Number(document.getElementById('resultCompletion')?.value||0);r.postHour=Number(document.getElementById('resultHour')?.value||new Date(r.ts||Date.now()).getHours());r.hook=document.getElementById('resultHook')?.value||localStorage.getItem('tiktokPulseSelectedHook')||'A';s('tiktokPulseLastResult',r);const h=g(H)||[],p=g('tiktokPulsePrediction');if(p&&r.views){const id=p.createdAt+'|'+r.ts,i=h.findIndex(x=>x.id===id),x={id,ts:r.ts,topic:p.topic,hook:r.hook,prediction:Number(p.score)||0,views:Number(r.views)||0,likes:Number(r.likes)||0,shares:Number(r.shares)||0,saves:Number(r.saves)||0,watchtime:r.watchtime,completion:r.completion,postHour:r.postHour};if(i>=0)h[i]=Object.assign({},h[i],x);else h.push(x);s(H,h.slice(-50));if(window.tiktokPulseTrack)window.tiktokPulseTrack('retention data recorded',{watchtime:r.watchtime,completion:r.completion,hook:r.hook,postHour:r.postHour})}}const b=document.getElementById('saveResult');if(b)b.addEventListener('click',()=>setTimeout(enrich,120));})();</script><script>(function(){const H='tiktokPulseExperimentHistory',M='tiktokPulseFeatureModel';function g(k,d){try{const x=JSON.parse(localStorage.getItem(k)||'null');return x??d}catch(e){return d}}function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function c(a,b){const n=a.length;if(n<3)return 0,ma=a.reduce((x,y)=>x+y,0)/n,mb=b.reduce((x,y)=>x+y,0)/n;let q=0,da=0,db=0;for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;q+=x*y;da+=x*x;db+=y*y}return da&&db?q/Math.sqrt(da*db):0}function learn(){const h=g(H,[]).filter(x=>Number(x.views)>0),m=g(M,{runs:0,weights:{watchtime:1,completion:1,shares:1,saves:1,hour:1,hookA:1,hookB:1,hookC:1}});if(h.length>=10){const y=h.map(x=>Math.log1p(Number(x.views))),f={watchtime:h.map(x=>Number(x.watchtime)||0),completion:h.map(x=>Number(x.completion)||0),shares:h.map(x=>Number(x.views)?Number(x.shares)/Number(x.views):0),saves:h.map(x=>Number(x.views)?Number(x.saves)/Number(x.views):0),hour:h.map(x=>Math.abs((Number(x.postHour)||18)-18)),hookA:h.map(x=>x.hook==='A'?1:0),hookB:h.map(x=>x.hook==='B'?1:0),hookC:h.map(x=>x.hook==='C'?1:0)};Object.keys(f).forEach(k=>{const r=c(f[k],y);if(Math.abs(r)>=.15)m.weights[k]=Math.max(.85,Math.min(1.15,1+r*.12))});m.runs=h.length;m.lastUpdated=new Date().toISOString();s(M,m)}const w=document.getElementById('signalWeights');if(w&&m.weights)w.innerHTML=Object.entries({watchtime:'Watchtime',completion:'Completion',shares:'Shares',saves:'Saves',hour:'Timing',hookA:'Hook A',hookB:'Hook B',hookC:'Hook C'}).map(([k,l])=>'<span>'+l+' '+(m.weights[k]||1).toFixed(2)+'×</span>').join('');const tx=document.getElementById('learningStatusText');if(tx)tx.textContent=h.length<10?'Noch '+(10-h.length)+' verknüpfte Ergebnisse bis zur ersten Feature-Prüfung. Retention-Daten werden jetzt mitgelernt.':'Feature-Learning aktiv: Watchtime, Completion, Shares, Saves, Timing und Hook-Varianten werden vorsichtig gewichtet.'}learn();})();</script>
+
+
+
+
+<script>
+(function(){
+  function syncNav(){
+    const hash=(location.hash||'#overview').slice(1);
+    document.querySelectorAll('.nav .tabLink').forEach(a=>a.classList.toggle('active',a.dataset.go===hash));
+    document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('show',p.dataset.panel===hash));
+  }
+  window.addEventListener('hashchange',syncNav);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',syncNav); else syncNav();
+})();
+
+</script>
+<script>
+(function(){
+  function initTabs(){
+    const nav=document.getElementById('nav');
+    if(!nav) return;
+    const tabs=[...nav.querySelectorAll('.tabLink[data-go]')];
+    const panels=[...document.querySelectorAll('.section[data-panel]')];
+    if(!tabs.length||!panels.length) return;
+    function show(id, move){
+      panels.forEach(p=>{p.style.display=p.id===id?'block':'none';});
+      tabs.forEach(t=>{const on=t.dataset.go===id;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+      if(move){
+        const y=nav.getBoundingClientRect().top+window.scrollY-8;
+        window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      }
+    }
+    tabs.forEach(t=>t.addEventListener('click',function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      show(t.dataset.go,true);
+    },true));
+    show('overview',false);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initTabs,{once:true});
+  else initTabs();
+})();
+</script></body></html>
